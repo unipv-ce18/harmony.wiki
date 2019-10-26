@@ -45,11 +45,11 @@ The access token is a _[JSON Web Token (RFC 7519)](https://tools.ietf.org/html/r
 
 The server can easily decode a token using e.g. `PyJWT` and operate depending on its payload without having to manage an issued tokens data structure.
 
-## Testing
+### Testing
 
 With cURL: `curl -u "username:password" http://localhost/api/v1/auth`
 
-## Failed login
+### Failed login
 
 A failed login attempt should return a `401 Unauthorized` response:
 
@@ -60,3 +60,68 @@ HTTP/1.1 401 Unauthorized
   "message": "Bad credentials"
 }
 ```
+
+All the other API calls require user authentication via the HTTP header `Authorization: Bearer [ACCESS_TOKEN]`.
+Calls missing this header simply return `401 Unauthorized`.
+
+# User data operations
+
+The `/user` and related group of API calls allows to get info about a user, its library, feed and a home screen tailored to its service usage.
+
+Users are referenced by IDs in the request, **`me` stands as a shortcut for the current user**.
+An user can obtain only information about itself and public information about another user.
+
+## Generic user information
+
+**Endpoint:** `/user/<id>`
+
+_To do_
+
+## User library
+
+**Endpoint:** `/user/<id>/library`
+
+_To do_
+
+## Home screen data
+
+**Endpoint:** `/home`
+
+_To do_
+
+> This feature will be implemented at a later time
+
+## Activity feed
+
+**Endpoint:** `/feed`
+
+_To do_
+
+> This feature will be implemented at a later time
+
+# Media metadata operations
+
+The metadata group of API calls allows to obtain information about anything stored in the media database, being artists, releases or recordings.
+
+> If we wanted to be pedantic, our API regarding metadata should resemble the one of MusicBrainz,
+> but let's keep things simple and for example ignore release-groups.
+
+## Artist information
+
+**Endpoint:** `/artist/<id>`
+
+_To do_
+
+## Release information
+
+**Endpoint:** `/release/<id>`
+
+_To do_
+
+## Recording information
+
+**Endpoint:** `/recording/<id>`
+
+_To do_
+
+# Media Delivery WebSocket
