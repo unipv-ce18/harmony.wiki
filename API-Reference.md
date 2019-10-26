@@ -2,6 +2,23 @@ This living document aims to define the interface between the Harmony web applic
 
 The interface consists of a JSON based REST API to retrieve profile and media information and a WebSocket endpoint for the player itself.
 
+- **[Authentication](#authentication)**
+  - [Token usage](#token-usage)
+  - [Failed logins](#failed-logins)
+
+- **[User data](#user-data-operations)**
+  - [`/user/<id>` — User information](#generic-user-information)
+  - [`/user/<id>/library` — Library](#user-library)
+  - [`/home` — Home screen](#home-screen-data)
+  - [`/feed` — Activity feed](#activity-feed)
+
+- **[Media metadata](#media-metadata-operations)**
+  - [`/artist/<id>` — Artists](#artist-information)
+  - [`/release/<id>` — Releases](#release-information)
+  - [`/recording/<id>` — Recordings](#recording-information)
+
+- **[Media Delivery WebSocket](#media-delivery-websocket)**
+
 # Schema
 
 All API access in production is to be over HTTPS, however cleartext HTTP can be used in development builds.
@@ -45,11 +62,14 @@ The access token is a _[JSON Web Token (RFC 7519)](https://tools.ietf.org/html/r
 
 The server can easily decode a token using e.g. `PyJWT` and operate depending on its payload without having to manage an issued tokens data structure.
 
-### Testing
+> Authentication can be tested using cURL: `curl -u "username:password" http://localhost/api/v1/auth`
 
-With cURL: `curl -u "username:password" http://localhost/api/v1/auth`
+### Token usage
 
-### Failed login
+All the other API calls require user authentication via the HTTP header `Authorization: Bearer [ACCESS_TOKEN]`.
+Calls missing this header simply return `401 Unauthorized`.
+
+### Failed logins
 
 A failed login attempt should return a `401 Unauthorized` response:
 
@@ -60,9 +80,6 @@ HTTP/1.1 401 Unauthorized
   "message": "Bad credentials"
 }
 ```
-
-All the other API calls require user authentication via the HTTP header `Authorization: Bearer [ACCESS_TOKEN]`.
-Calls missing this header simply return `401 Unauthorized`.
 
 # User data operations
 
@@ -125,3 +142,5 @@ _To do_
 _To do_
 
 # Media Delivery WebSocket
+
+_To do_
