@@ -7,7 +7,7 @@ The interface consists of a JSON based REST API to retrieve profile and media in
   - [Failed logins](#failed-logins)
 
 - **[User data](#user-data-operations)**
-  - [`/user/<id>` — User information](#generic-user-information)
+  - [`/user/<id>` — User information](#get-user-information)
   - [`/user/<id>/library` — Library](#user-library)
   - [`/home` — Home screen](#home-screen-data)
   - [`/feed` — Activity feed](#activity-feed)
@@ -88,11 +88,95 @@ The `/user` and related group of API calls allows to get info about a user, its 
 Users are referenced by IDs in the request, **`me` stands as a shortcut for the current user**.
 An user can obtain only information about itself and public information about another user.
 
-## Generic user information
+## Get user information
 
-**Endpoint:** `/user/<id>`
+Gets information for a user with a given ID (or `me`).
 
-_To do_
+```
+GET /api/v1/user/<id>[?detail=1&prefs=1]
+```
+
+### Parameters
+
+| Name | Description|
+|------|------------|
+|`detail`|Returns also a `stats` field to generate an user page|
+|`prefs`|Returns also the user preferences in `prefs`, can only be used if the user is the logged in user or a super-user|
+
+### Response
+
+```
+Status: 200 OK
+```
+```json
+{
+  "id": 1,
+  "login": "SadSatan",
+  "name": "Stan Smith",
+  "location": null,
+  "bio": "There once was...",
+  "email": null,
+  "avatar_url": "https://cdn.harmony.stream/userpics/wtf666af.png",
+  "stats": {
+    "tbd": null
+  },
+  "prefs": {
+    "private": { "mail": true, "name": false, "location": true },
+    "theme": "hell"
+  }
+}
+```
+
+Some fields (like email) can be null if both of these apply:
+- I am querying information for another user;
+- That user has decided to keep that information private in his preferences.
+
+## Update user information
+
+```
+PATCH /api/v1/user/<id>
+```
+
+- An user can only update him/herself (i.e. `me`), admins may be able to edit every user;
+- Privacy settings are still enforced when updating a private field like email: the next query for that information will still return `null`.
+
+### Parameters
+
+All fields in an user object can be updated, except for `id`, `avatar_url` and anything under `stats`.
+
+#### Example
+
+```json
+{
+  "name": "John Cena",
+  "email": "jc@autistici.org",
+  "location": "San Francisco",
+  "prefs": { "private": { "location": false } }
+}
+```
+
+### Response
+
+The response is the same as for GET with `prefs=1` and `detail=0`.
+
+```
+Status: 200 OK
+```
+```
+{
+  "id": 1,
+  "login": "SadSatan",
+  "name": "John Cena",
+  "location": "San Francisco",
+  "bio": "There once was...",
+  "email": null,
+  "avatar_url": "https://cdn.harmony.stream/userpics/wtf666af.png",
+  "prefs": {
+    "private": { "mail": true, "name": false, "location": false },
+    "theme": "hell"
+  }
+}
+```
 
 ## User library
 
@@ -148,23 +232,23 @@ _To do_
 The server is required to push-notify the web application about the state of running jobs like on-demand transcoding. Notifications can be implemented using SSE or WebSockets; the latter is full-duplex and we can use it to:
 
 - Request access to stream variant URLs for a given recording by ID, a recording can have variants at different bitrates;
-- Since and not all variants can be available (not yet transcoded) at a given time, the server pushes to the client status updates about the running transcoding jobs of interest;
+- Since not all variants can be available (not yet transcoded) at a given time, the server pushes to the client status updates about the running transcoding jobs of interest;
 - The player can request EME keys to decrypt the streams selected for playback
 
 ## Protocol
 
 A secure WebSocket endpoint is available at `wss://{API_PATH}/md`, interchanged messages are serialized JSON objects, a `_m` field present in all messages identify one of the types explained below.
 
-> Like all the other service API calls, token bearer **authentication is required to access the socket**, the HTTP header can be passed during the WebSocket handshake**.
+> Like all the other service API calls, token **bearer authentication is required to access the socket**, the HTTP header can be passed during the WebSocket handshake.
 
 ### Client `fetch` message
 
-A `fetch` message is sent by the client to obtain the multimedia URLs of the object to be played in a `mediastate` message. For now only audio is supported but the "type" field can be used in the future to request different types of media.
+A `fetch` message is sent by the client to obtain the multimedia URLs of the object to be played in a `media` message. For now only audio is supported but the `cat` category field can be used in the future to request different types of media.
 
 ```json
 {
   "_m": "fetch",
-  "ent": { "type": "audio", "id": "[RECORDING_OR_VIDEO_ID]" },
+  "ent": { "cat": "music", "id": "[RECORDING_OR_VIDEO_ID]" },
   "encode": true,
   "notify": true
 }
@@ -181,7 +265,7 @@ This message is sent by the server in response to `fetch`, it contains a list of
 ```json
 {
   "_m": "media",
-  "ent": { "type": "audio", "id": "[RECORDING_OR_VIDEO_ID]" },
+  "ent": { "cat": "music", "id": "[RECORDING_OR_VIDEO_ID]" },
   "delta": false,
   "streams": [
     {
@@ -197,7 +281,7 @@ This message is sent by the server in response to `fetch`, it contains a list of
 }
 ```
 
-A `"delta": true` message only contains streams and variants that were updated since the last `media` message for the same entity. The server will stop sending messages when all variants being processed switch to the "ready" state.
+`"delta": true` messages are sent when the client requests them using `"notify": true` in a `fetch`: they only contain streams and variants that were updated since the last `media` message for the same entity. The server will stop sending messages when all variants being processed switch to the "ready" state.
 
 ### Client `getkey` message
 
@@ -206,7 +290,7 @@ This message is sent by the client to obtain a key to decode a stream variant us
 ```json
 {
   "_m": "getkey",
-  "ent": { "type": "audio", "id": "[RECORDING_OR_VIDEO_ID]" },
+  "ent": { "cat": "music", "id": "[RECORDING_OR_VIDEO_ID]" },
   "stream": 1,
   "rate": 128000,
   "kid": "[B64_KEY_ID]",
