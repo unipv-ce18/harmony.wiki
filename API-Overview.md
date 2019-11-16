@@ -9,6 +9,9 @@ the player itself.
   - [Token usage](API-Authentication#token-usage)
   - [Failed logins](API-Authentication#failed-logins)
 
+- **[Search](API-Search)**
+  - [`/search` — Database search](API-Search)
+
 - **[User data](API-User-data)**
   - [`/user/<id>` — User information](API-User-data#get-user-information)
   - [`/user/<id>/library` — Library](API-User-data#user-library)

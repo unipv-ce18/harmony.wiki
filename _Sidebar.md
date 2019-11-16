@@ -1,6 +1,7 @@
 - [[Home]]
 - [[API Overview|API-Overview]]
     - [[Authentication|API-Authentication]]
+    - [[Search|API-Search]]
     - [[User data|API-User-data]]
     - [[Media information|API-Media-information]]
     - [[Media Delivery WS|API-Media-Delivery-WebSocket]]

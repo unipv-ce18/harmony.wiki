@@ -14,12 +14,12 @@ GET /api/v1/user/<id>[?detail=1&prefs=1]
 
 ### Parameters
 
-| Name | Description|
-|------|------------|
+| Name | Description |
+|------|-------------|
 |`detail`|Returns also a `stats` field to generate an user page|
 |`prefs`|Returns also the user preferences in `prefs`, can only be used if the user is the logged in user or a super-user|
 
-### Response
+### Sample Response
 
 ```
 Status: 200 OK
@@ -54,7 +54,8 @@ PATCH /api/v1/user/<id>
 ```
 
 - An user can only update him/herself (i.e. `me`), admins may be able to edit every user;
-- Privacy settings are still enforced when updating a private field like email: the next query for that information will still return `null`.
+- Privacy settings are still enforced when updating a private field like email: the next query for that information will
+  still return `null`.
 
 ### Parameters
 
@@ -71,7 +72,7 @@ All fields in an user object can be updated, except for `id`, `avatar_url` and a
 }
 ```
 
-### Response
+### Sample Response
 
 The response is the same as for GET with `prefs=1` and `detail=0`.
 
