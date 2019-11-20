@@ -19,9 +19,9 @@ the player itself.
   - [`/feed` — Activity feed](API-User-data#activity-feed)
 
 - **[Media information](API-Media-information)**
-  - [`/artist/<id>` — Artists](API-Media-information#artist-information)
-  - [`/release/<id>` — Releases](API-Media-information#release-information)
-  - [`/recording/<id>` — Recordings](API-Media-information#recording-information)
+  - [`/artist/<id>` — Artists](API-Media-information#obtaining-artist-information)
+  - [`/release/<id>` — Releases](API-Media-information#obtaining-release-information)
+  - [`/recording/<id>` — Recordings](API-Media-information#obtaining-recording-information)
 
 - **[Media Delivery WebSocket](API-Media-Delivery-WebSocket)**
 

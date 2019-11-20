@@ -27,7 +27,7 @@ Status: 200 OK
   "artists": [
     {
       "id": "5dcee80e3389de729204f16f",
-      "name": "A Dying Artist",
+      "name": "Art of Dying",
       "image": "https://s3.amazonaws.com/hyimg/artists/5dcee80e3389de729204f16f.jpg"
     }
   ],

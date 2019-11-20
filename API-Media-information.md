@@ -31,11 +31,7 @@ Status: 200 OK
   "sort_name": "Prodigy, The",
   "country": "GB",
   "life_span": {"begin": "1990", "end":  null},
-  "tags": [
-    {"name": "electronic", "weight": 10},
-    {"name": "industrial", "weight": 2},
-    {"name": "british", "weight": 1}
-  ],
+  "genres": ["electronic", "industrial", "british"],
   "releases": [
     {
       "id": "5dce8fe34a6c4dd31ba901f7",
