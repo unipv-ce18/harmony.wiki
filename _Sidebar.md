@@ -1,6 +1,7 @@
 - [[Home]]
 - [[API Overview|API-Overview]]
     - [[Authentication|API-Authentication]]
+    - [[Entity Types|API-Entity-Reference]]
     - [[Search|API-Search]]
     - [[User data|API-User-data]]
     - [[Media information|API-Media-information]]
