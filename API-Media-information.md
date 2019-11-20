@@ -19,30 +19,9 @@ GET /api/v1/artist/<id>[?releases=1]
 |------|-------------|---------|
 | `releases` | If true, return also a summary of albums for this artists in the `releases`  field | `0` |
 
-### Sample Response
+### Response
 
-```
-Status: 200 OK
-```
-```json
-{
-  "id": "5dcefa3d6518ad9d8eaa1415",
-  "name": "The Prodigy",
-  "sort_name": "Prodigy, The",
-  "country": "GB",
-  "life_span": {"begin": "1990", "end":  null},
-  "genres": ["electronic", "industrial", "british"],
-  "releases": [
-    {
-      "id": "5dce8fe34a6c4dd31ba901f7",
-      "name": "The Fat of the Land",
-      "date": "1997-06-30",
-      "type": "album",
-      "cover": "https://s3.amazonaws.com/hyimg/albumart/5dce8fe34a6c4dd31ba901f7.jpg"
-    }
-  ]
-}
-```
+`200 OK` with an [`Artist`](API-Entity-Reference#Artist) object, or `404 Not Found` if it was not found.
 
 > As a reference: [equivalent MusicBrainz API response](https://musicbrainz.org/ws/2/artist/4a4ee089-93b1-4470-af9a-6ff575d32704?fmt=json&inc=tags+release-groups)
 
@@ -56,43 +35,11 @@ GET /api/v1/release/<id>[?recordings=1]
 
 | Name | Description | Default |
 |------|-------------|---------|
-| `recordings` | If true, return also a summary of recordings for the album in the `media`  field | `0` |
+| `recordings` | If false, omits the summary of recordings for the release in the `media` field | `0` |
 
-### Sample Response
+### Response
 
-```
-Status: 200 OK
-```
-```json
-{
-  "id": "5dce8fe34a6c4dd31ba901f7",
-  "name": "The Fat of the Land",
-  "date": "1997-06-30",
-  "artist": {
-    "id": "5dcefa3d6518ad9d8eaa1415",
-    "name": "The Prodigy"
-  },
-  "type": "album",
-  "cover": "https://s3.amazonaws.com/hyimg/albumart/5dce8fe34a6c4dd31ba901f7.jpg",
-  "media": [
-    {
-      "title": null,
-      "tracks": [
-        {
-          "id": "5dce8fe34a6c4dd31ba901f8",
-          "title": "Smack My Bitch Up",
-          "length": 342733
-        },
-        {
-          "id": "5dce8fe34a6c4dd31ba901f8",
-          "title": "Breathe",
-          "length": 334800
-        }
-      ]
-    }
-  ]
-}
-```
+`200 OK` returning a [`Release`](API-Entity-Reference#Release) object, or `404 Not Found` if the release does not exist.
 
 > As a reference: [equivalent MusicBrainz API response](https://musicbrainz.org/ws/2/release/0f217ccb-e7c1-374e-8654-be4d16c054ec?fmt=json&inc=recordings)
 
@@ -102,26 +49,6 @@ Status: 200 OK
 GET /api/v1/recording/<id>
 ```
 
-### Sample Response
+### Response
 
-```
-Status: 200 OK
-```
-```json
-{
-  "id": "5dce8fe34a6c4dd31ba901f8",
-  "title": "Breathe",
-  "length": 334800,
-  "artist": {
-    "id": "5dcefa3d6518ad9d8eaa1415",
-    "name": "The Prodigy"
-  },
-  "release": {
-    "id": "5dce8fe34a6c4dd31ba901f7",
-    "name": "The Fat of the Land",
-    "date": "1997-06-30",
-    "type": "album",
-    "cover": "https://s3.amazonaws.com/hyimg/albumart/5dce8fe34a6c4dd31ba901f7.jpg"
-  }
-}
-```
+`200 OK` with a [`Recording`](API-Entity-Reference#Recording) object, or `404 Not Found` if the it does not exist.
