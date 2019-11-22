@@ -13,7 +13,7 @@ GET /api/v1/search[?q=query&t=type&s=start&c=count]
 | Name | Description | Default |
 |------|-------------|---------|
 | `q` | The query composed only of alphanumeric characters, spaces are replaced by the `+` character | **Required** |
-| `t` | Type of result, one of `any`, `user`, `artist`, `release`, `recording` | `any` |
+| `t` | Type of result, one of `any`, `user`, `artist`, `release`, `song` | `any` |
 | `c` | Maximum number of object to return per category | `50` |
 | `s` | Offset from start of results | `0` |
 
@@ -45,7 +45,7 @@ Status: 200 OK
       "cover": "https://s3.amazonaws.com/hyimg/releases/5dce1fef232665671025b7bf.jpg"
     }
   ],
-  "recordings": [
+  "songs": [
     {
       "id": "5dcee67d05f97eac93f11ffa",
       "name": "Dying to Heal",

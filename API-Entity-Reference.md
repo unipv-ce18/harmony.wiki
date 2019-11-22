@@ -19,6 +19,9 @@ Describes an artist in the Harmony database.
 |`life_span.end`|When the group disbanded or `null` if still active|`string`|
 |`genres[]`|Array of genres for the artist, sorted by relevance|`string`|
 |`bio`|Biography or information about the artist|`string`|
+|`links`|Map of links to artist website or social pages|`string->url`|
+|`members[].name`|Name of a group member|`string`|
+|`members[].role`|Comma-separated list of roles for the member|`string`|
 |`releases[]`|Array of the artist's releases|[`ReleaseRef`](#ReleaseRef)|
 
 ### Example
@@ -32,6 +35,25 @@ Describes an artist in the Harmony database.
   "life_span": {"begin": "1990", "end":  null},
   "genres": ["electronic", "industrial", "british"],
   "bio": "The Prodigy are an English electronic dance music band from Braintree, Essex, formed in 1990 by keyboardist and songwriter Liam Howlett...",
+  "links": {
+    "website": "http://www.theprodigy.com/",
+    "twitter": "https://twitter.com/the_prodigy",
+    "instagram": "https://www.instagram.com/theprodigyofficial/"
+  },
+  "members": [
+    {
+      "name": "Keith Flint",
+      "role": "dancing, lead vocals"
+    },
+    {
+      "name": "Liam Howlett",
+      "role": "keyboards, synthesizers"
+    },
+    {
+      "name": "Maxim Reality",
+      "role": "MC, beatboxing"
+    }
+  ],
   "releases": [
     {
       "id": "5dce8fe34a6c4dd31ba901f7",
@@ -57,7 +79,7 @@ Completely describes a release for an artist.
 |`type`|One of `album`, `single`, `ep`, `compilation`, `live` or `remix`|`string`|
 |`cover`|The location of the cover art for the album|`url`|
 |`media[].title`|The title for a disc, can be `null`|`string`|
-|`media[].tracks[]`|Array of tracks for the media (CD)|[`RecordingRef`](#RecordingRef)|
+|`media[].tracks[]`|Array of tracks for the media (CD)|[`SongRef`](#SongRef)|
 
 Related content:
 - [MusicBrainz Release Group types](https://musicbrainz.org/doc/Release_Group/Type);
@@ -106,17 +128,17 @@ Related content:
 }
 ```
 
-## `Recording`
+## `Song`
 
-Describes a recording in its entirety, that is a track inside a release. 
+Describes a song in its entirety, that is a track inside a release. 
 
 | Field | Description | Type |
 |-------|-------------|------|
-|`id`|The ID of this recording inside the database|`dbid`|
+|`id`|The ID of this song inside the database|`dbid`|
 |`title`|The name of the recording|`string`|
 |`length`|The length of the track in milliseconds|`number`|
 |`artist`|The album artist of this release|[`ArtistRef`](#ArtistRef)|
-|`release`|The release this recording is bound to|[`ReleaseRef`](#ReleaseRef)|
+|`release`|The release this song is bound to|[`ReleaseRef`](#ReleaseRef)|
 
 ### Example
 
@@ -172,9 +194,9 @@ A release reference holds also date, type and cover art for display:
 }
 ```
 
-### `RecordingRef`
+### `SongRef`
 
-A recording reference is a [`Recording`](#Recording) object without external references.
+A song reference is a [`Song`](#Song) object without external references.
 
 ```json
 {

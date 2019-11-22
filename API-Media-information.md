@@ -28,14 +28,14 @@ GET /api/v1/artist/<id>[?releases=1]
 ## Obtaining release information
 
 ```
-GET /api/v1/release/<id>[?recordings=1]
+GET /api/v1/release/<id>[?songs=1]
 ```
 
 ### Parameters
 
 | Name | Description | Default |
 |------|-------------|---------|
-| `recordings` | If false, omits the summary of recordings for the release in the `media` field | `0` |
+| `songs` | If false, omits the summary of songs for the release in the `media` field | `0` |
 
 ### Response
 
@@ -43,12 +43,12 @@ GET /api/v1/release/<id>[?recordings=1]
 
 > As a reference: [equivalent MusicBrainz API response](https://musicbrainz.org/ws/2/release/0f217ccb-e7c1-374e-8654-be4d16c054ec?fmt=json&inc=recordings)
 
-## Obtaining recording information
+## Obtaining song information
 
 ```
-GET /api/v1/recording/<id>
+GET /api/v1/song/<id>
 ```
 
 ### Response
 
-`200 OK` with a [`Recording`](API-Entity-Reference#Recording) object, or `404 Not Found` if the it does not exist.
+`200 OK` with a [`Song`](API-Entity-Reference#Song) object, or `404 Not Found` if the it does not exist.
