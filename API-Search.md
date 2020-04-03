@@ -5,13 +5,14 @@ calls need to be performed passing in its ID.
 ## Perform a search
 
 ```
-GET /api/v1/search/<query>[?t=type&s=start&c=count]
+GET /api/v1/search/[?q=query&t=type&s=start&c=count]
 ```
 
 ### Parameters
 
 | Name | Description | Default |
 |------|-------------|---------|
+| `q` | The query composed only of alphanumeric characters, spaces are replaced by the `+` character | **Required** |
 | `t` | Type of result, one of `any`, `user`, `artists`, `releases`, `songs` | `any` |
 | `s` | Offset from start of results | `0` |
 | `c` | Maximum number of object to return per category | `50` |
