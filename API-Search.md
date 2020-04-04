@@ -5,7 +5,7 @@ calls need to be performed passing in its ID.
 ## Perform a search
 
 ```
-GET /api/v1/search/[?q=query&t=type&s=start&c=count]
+GET /api/v1/search[?q=query&t=type&s=start&c=count]
 ```
 
 ### Parameters
