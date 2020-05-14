@@ -97,9 +97,15 @@ Status: 200 OK
 
 ## User library
 
-**Endpoint:** `/user/<id>/library`
+Accessing the user library by the user id.
 
-_To do_
+```
+GET /api/v1/library/<id>
+```
+
+### Response
+
+`200 OK` if the user have a library, or `404 Not Found` if it was not found. `400 Bad Request` if the id is not valid.
 
 ## Home screen data
 
